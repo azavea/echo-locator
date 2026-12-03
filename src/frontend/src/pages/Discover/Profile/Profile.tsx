@@ -46,9 +46,12 @@ const Profile = () => {
             {isDesktop && (
                 <SelectLanguageButtons language={lang || Language.EN} />
             )}
+            {/* First-time setup: a stray click outside would discard the
+                answers given so far, so the wizard can only be finished */}
             <EditWizard
                 isWizardOpen={isWizardOpen}
                 setWizardOpen={setWizardOpen}
+                isDismissable={false}
             >
                 <StepBedroom />
                 <StepImportance />

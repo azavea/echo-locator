@@ -17,6 +17,7 @@ interface WizardProps {
     showProgress?: boolean;
     size?: ModalWidth;
     isMobile?: boolean;
+    isDismissable?: boolean;
     handleClose: () => void;
     children: React.ReactNode;
 }
@@ -29,6 +30,7 @@ const Wizard = ({
     showProgress = true,
     size = "small",
     isMobile = true,
+    isDismissable = true,
     handleClose,
     children,
 }: WizardProps) => {
@@ -39,7 +41,8 @@ const Wizard = ({
     return (
         isOpen && (
             <ModalOverlay
-                isDismissable
+                isDismissable={isDismissable}
+                isKeyboardDismissDisabled={!isDismissable}
                 isMobile={isMobile}
                 isOpen={isOpen}
                 onOpenChange={handleClose}
