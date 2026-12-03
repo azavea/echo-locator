@@ -21,12 +21,14 @@ type EditWizardChildComponent<P = {}> = React.ReactElement<P & BaseProps>;
 interface EditWizardProps {
     isWizardOpen: boolean;
     setWizardOpen: (isOpen: boolean) => void;
+    isDismissable?: boolean;
     children: ReactNode;
 }
 
 const EditWizard = ({
     isWizardOpen,
     setWizardOpen,
+    isDismissable,
     children,
 }: EditWizardProps) => {
     const profile = useSelector((state: RootState) => state.userProfile);
@@ -124,6 +126,7 @@ const EditWizard = ({
             totalSteps={totalSteps}
             handleClose={handleClose}
             showProgress={totalSteps > 1}
+            isDismissable={isDismissable}
         >
             {childrenWithStepProps}
         </Wizard>
