@@ -12,7 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
-- Keep the first-time profile wizard open when clicking outside it or pressing Escape
+- Keep the first-time profile wizard open when clicking outside it or pressing Escape [#833](https://github.com/azavea/echo-locator/pull/833)
 
 ### Removed
 
